@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STUDYFORM — Boutique étudiante</title>
+<style>
+:root{--ink:#172b3a;--green:#879b83;--bg:#f7f7f2;--line:#e4e7df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{height:72px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--green)}
+button{cursor:pointer;border:0;border-radius:5px;padding:12px 17px;font-weight:bold}
+.primary{background:var(--ink);color:white}
+.secondary{background:#e8ede5;color:var(--ink)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{font-size:14px;text-decoration:none;color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:45px 6%}
+.hero{padding:45px 0 65px}
+.eyebrow{color:var(--green);font-size:12px;font-weight:bold;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,65px);letter-spacing:-2px;margin:15px 0}
+p{line-height:1.7;color:#68736f}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.card{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.art{height:180px;background:#e8ede5;display:grid;place-items:center}
+.art.blue{background:#e5eaf0}
+.art.gold{background:#eee9dc}
+.sheet{width:125px;height:135px;background:white;padding:18px;box-shadow:0 8px 20px #0001;transform:rotate(3deg)}
+.sheet b{font-size:12px}
+.sheet div{height:7px;background:#e8ede5;margin-top:12px;border-radius:5px}
+.info{padding:22px}
+.info h3{margin:10px 0}
+.price{font-size:22px;font-weight:bold}
+.muted{font-size:12px;color:#77817c}
+section{margin-bottom:60px}
+#cart{background:white;border:1px solid var(--line);border-radius:10px;padding:25px;margin-top:25px}
+.cart-row{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-row button{padding:5px 9px}
+.total{font-size:21px;font-weight:bold;text-align:right;padding-top:20px}
+#checkout{display:none;background:white;border:1px solid var(--line);border-radius:10px;padding:25px;margin-top:20px}
+input{width:100%;padding:13px;border:1px solid var(--line);border-radius:5px;margin:8px 0 18px;font:inherit}
+.notice{background:#f0eadb;padding:15px;border-radius:7px;color:#695b3d;font-size:13px;line-height:1.6}
+footer{padding:35px 7%;border-top:1px solid var(--line);font-size:12px;color:#68736f}
+footer a{color:inherit;margin-right:15px}
+@media(max-width:750px){.products{grid-template-columns:1fr}header{padding:0 5%}nav{gap:10px}nav a{font-size:12px}main{padding:30px 5%}}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo">STUDY<span>FORM</span></a>
+ <nav>
+  <a href="#catalogue">Boutique</a>
+  <a href="#apropos">À propos</a>
+  <button class="secondary" onclick="showCart()">Panier (<span id="count">0</span>)</button>
+ </nav>
+</header>
+
+<main>
+<section class="hero">
+ <div class="eyebrow">Les outils des étudiants organisés</div>
+ <h1>Travaille mieux.<br>Organise-toi simplement.</h1>
+ <p>Des ressources numériques pour planifier tes études, suivre tes devoirs et garder le contrôle de ton organisation.</p>
+ <a href="#catalogue"><button class="primary">Voir les produits →</button></a>
+</section>
+
+<section id="catalogue">
+ <div class="eyebrow">La boutique</div>
+ <h2>Nos ressources numériques</h2>
+ <p>Tarifs de lancement provisoires, à confirmer avant l'ouverture.</p>
+ <div class="products">
+  <article class="card">
+   <div class="art"><div class="sheet"><b>STUDENT PLANNER</b><div></div><div></div><div></div><div></div></div></div>
+   <div class="info">
+    <div class="muted">PDF · 5 pages</div>
+    <h3>Productivity Planner</h3>
+    <p>Planning hebdomadaire, suivi des devoirs, révisions et bilan de semaine.</p>
+    <div class="price">4,90 €</div>
+    <button class="primary" onclick="add(1)">Ajouter au panier</button>
+   </div>
+  </article>
+  <article class="card">
+   <div class="art blue"><div class="sheet"><b>STUDY TRACKER</b><div></div><div></div><div></div><div></div></div></div>
+   <div class="info">
+    <div class="muted">Excel · 4 onglets</div>
+    <h3>Productivity Tracker</h3>
+    <p>Suivi des devoirs, budget étudiant, objectifs et organisation.</p>
+    <div class="price">5,90 €</div>
+    <button class="primary" onclick="add(2)">Ajouter au panier</button>
+   </div>
+  </article>
+  <article class="card">
+   <div class="art gold"><div class="sheet"><b>STUDY BUNDLE</b><div></div><div></div><div></div><div></div></div></div>
+   <div class="info">
+    <div class="muted">Pack · PDF + Excel</div>
+    <h3>Complete Student Pack</h3>
+    <p>Les deux ressources réunies dans une seule offre.</p>
+    <div class="price">8,90 €</div>
+    <button class="primary" onclick="add(3)">Ajouter au panier</button>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section id="panier">
+ <div class="eyebrow">Ta sélection</div>
+ <h2>Ton panier</h2>
+ <div id="cart">
+  <p>Ton panier est vide.</p>
+ </div>
+ <div id="checkout">
+  <h2>Finaliser la commande</h2>
+  <div class="notice">
+   Le paiement réel n'est pas encore activé. Cette étape est une démonstration : aucune commande ne sera transmise et aucun argent ne sera prélevé.
+  </div>
+  <label for="email">Adresse email</label>
+  <input id="email" type="email" placeholder="ton@email.com">
+  <button class="primary" onclick="demoOrder()">Tester le parcours de commande</button>
+  <p id="order-message"></p>
+ </div>
+</section>
+
+<section id="apropos">
+ <div class="eyebrow">Notre approche</div>
+ <h2>Des outils simples, sans complication.</h2>
+ <p>STUDYFORM développe des ressources numériques destinées aux étudiants qui souhaitent mieux organiser leur quotidien universitaire.</p>
+</section>
+
+<section>
+ <div class="eyebrow">Informations</div>
+ <h2>Questions fréquentes</h2>
+ <details><summary>Comment reçoit-on les produits ?</summary><p>La livraison numérique par email sera activée avec le système de paiement définitif.</p></details>
+ <details><summary>Les produits sont-ils disponibles immédiatement ?</summary><p>La boutique est encore en préparation. Les commandes réelles ne sont pas ouvertes.</p></details>
+ <details><summary>Peut-on utiliser les fichiers sur Mac ?</summary><p>Le PDF est consultable sur Mac. Le classeur Excel peut être ouvert avec Excel ou un logiciel compatible.</p></details>
+</section>
+
+<section>
+ <h2>Contact et informations légales</h2>
+ <div class="notice">
+  Avant commercialisation, cette zone devra afficher l'identité et les coordonnées de l'exploitant, les mentions légales, la politique de confidentialité et les conditions générales de vente.
+ </div>
+</section>
+</main>
+
+<footer>
+ <b>STUDYFORM</b>
+ <p>© <span id="year"></span> STUDYFORM</p>
+ <a href="#apropos">À propos</a>
+ <a href="#catalogue">Boutique</a>
+ <a href="#panier">Panier</a>
+ <p>Site de démonstration — vente non activée.</p>
+</footer>
+
+<script>
+const products={
+ 1:{name:"Productivity Planner",price:4.90},
+ 2:{name:"Productivity Tracker",price:5.90},
+ 3:{name:"Complete Student Pack",price:8.90}
+};
+let cart=JSON.parse(localStorage.getItem("studyform_cart")||"{}");
+function save(){localStorage.setItem("studyform_cart",JSON.stringify(cart));render()}
+function add(id){cart[id]=(cart[id]||0)+1;save();document.getElementById("panier").scrollIntoView({behavior:"smooth"})}
+function removeItem(id){delete cart[id];save()}
+function change(id,amount){cart[id]+=amount;if(cart[id]<=0)delete cart[id];save()}
+function showCart(){document.getElementById("panier").scrollIntoView({behavior:"smooth"})}
+function render(){
+ let html="",total=0,count=0;
+ Object.keys(cart).forEach(id=>{
+  let p=products[id],qty=cart[id],sum=p.price*qty;
+  total+=sum;count+=qty;
+  html+=`<div class="cart-row"><div><b>${p.name}</b><br><span class="muted">${p.price.toFixed(2)} € × ${qty}</span><br><button class="secondary" onclick="change(${id},-1)">−</button> <button class="secondary" onclick="change(${id},1)">+</button> <button class="secondary" onclick="removeItem(${id})">Retirer</button></div><b>${sum.toFixed(2)} €</b></div>`;
+ });
+ document.getElementById("cart").innerHTML=html?html+`<div class="total">Total : ${total.toFixed(2)} €</div><button class="primary" onclick="openCheckout()">Continuer</button>`:"<p>Ton panier est vide.</p>";
+ document.getElementById("count").textContent=count;
+ document.getElementById("checkout").style.display="none";
+}
+function openCheckout(){document.getElementById("checkout").style.display="block";document.getElementById("checkout").scrollIntoView({behavior:"smooth"})}
+function demoOrder(){
+ const email=document.getElementById("email").value;
+ const message=document.getElementById("order-message");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){message.textContent="Entre une adresse email valide.";return}
+ message.textContent="Test réussi : le parcours arrive à l'étape de paiement. Aucun paiement ni commande réelle n'a été effectué.";
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
